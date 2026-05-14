@@ -1,0 +1,178 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+.main-container {
+    background: white;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+header {
+    text-align: center;
+    border: 2px solid #333;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+.config-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #e9ecef;
+    padding: 10px;
+}
+
+.table-container {
+    overflow-x: auto; /* Para ver todo el mes */
+    border: 1px solid #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px; /* Letra pequeña como en la foto */
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 5px;
+    text-align: center;
+    min-width: 80px;
+}
+
+th {
+    background-color: #444;
+    color: white;
+    text-transform: uppercase;
+}
+
+.fix-col {
+    position: sticky;
+    left: 0;
+    background: #ffffff; /* Fondo blanco para que resalte más que el resto */
+    z-index: 2;
+    min-width: 220px;    /* Aumentamos el ancho para nombres largos */
+    font-weight: 800;    /* Negrita extra */
+    font-size: 14px;     /* Tamaño de letra más grande */
+    color: #1a1a1a;      /* Color casi negro para mejor contraste */
+    text-transform: uppercase; /* Todo en mayúsculas como en tu Excel */
+    border-right: 2px solid #333 !important; /* Línea divisoria más gruesa */
+    padding-left: 10px !important;
+    text-align: left !important; /* Alineado a la izquierda se lee mejor */
+}
+
+/* Ajuste para el contenedor del nombre y el botón X */
+.nombre-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+tr:nth-child(even) { background-color: #f9f9f9; }
+
+/* Estilos para estados especiales */
+.compensa { background-color: #d1d1d1; font-weight: bold; }
+.incapacidad { background-color: #f8d7da; color: #721c24; }
+.descansa { background-color: #333; color: white; }
+
+/* Ajuste para que el texto de los turnos no se amontone */
+td {
+    font-size: 10px; /* Un poco más pequeño para turnos largos */
+    height: 35px;    /* Altura fija para que todas las filas sean iguales */
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+td:hover {
+    background-color: #f0f0f0; /* Efecto visual al pasar el mouse */
+}
+
+/* Estilo para el botón de eliminar (la X roja) */
+.fix-col button {
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1;
+}
+
+/* Estilo para los botones de la barra de herramientas */
+.config-bar button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.config-bar button:hover {
+    opacity: 0.9;
+}
+
+/* Cuando la celda tiene un guion (vacía) */
+td {
+    color: #333;
+}
+
+/* Opcional: si quieres que la opción de BORRAR resalte en el selector */
+#estadoTurno option[value="BORRAR"] {
+    color: red;
+    font-weight: bold;
+}
+
+#tituloMes {
+    color: #333;
+    text-decoration: underline;
+    margin-bottom: 20px;
+    font-family: 'Arial Black', sans-serif;
+}
+
+.config-bar input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Colores para estados especiales */
+
+/* COMPENSA: Color Gris/Azulado */
+.compensa { 
+    background-color: #d1ecf1 !important; 
+    color: #0c5460; 
+    font-weight: bold; 
+}
+
+/* INCAPACIDAD: Color Rojo suave (alerta) */
+.incapacidad { 
+    background-color: #f8d7da !important; 
+    color: #721c24; 
+    font-weight: bold; 
+}
+
+/* DESCANSA: Color Gris oscuro o Negro */
+.descansa { 
+    background-color: #343a40 !important; 
+    color: white !important; 
+    font-weight: bold; 
+}
+
+/* DIA DE LA FAMILIA: Color Amarillo/Naranja */
+.dia-de-la-familia { 
+    background-color: #fff3cd !important; 
+    color: #856404; 
+    font-weight: bold; 
+}
+
+/* Estilo general para celdas con texto especial */
+td.compensa, td.incapacidad, td.descansa, td.dia-de-la-familia {
+    font-size: 9px;
+    text-transform: uppercase;
+    border: 1px solid #333;
+}

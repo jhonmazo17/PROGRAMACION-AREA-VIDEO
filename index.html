@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación Mensual - Inspección y Riesgos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <header>
+    <h2 id="tituloMes">PROGRAMACIÓN INSPECCIÓN Y RIESGOS - MES: _________</h2>
+    
+    <div class="config-bar">
+        <button onclick="guardarProgreso()" style="background-color: #28a745; color: white;">💾 Guardar</button>
+        <button onclick="limpiarTablaCompleta()" style="background-color: #6c757d; color: white;">🗑️ Limpiar Mes</button>
+
+        <input type="text" id="inputMes" placeholder="Escribe el mes (ej: MAYO 2026)" style="width: 200px;">
+        <button onclick="cambiarMes()" style="background-color: #007bff; color: white;">Actualizar Mes</button>
+
+        <input type="text" id="nombre" placeholder="Nombre del empleado">
+        
+        <select id="estadoTurno">
+            <option value="horario">Horario Normal</option>
+            <option value="BORRAR">❌ BORRAR CELDA</option>
+            <option value="COMPENSA">COMPENSA</option>
+            <option value="INCAPACIDAD">INCAPACIDAD</option>
+            <option value="DESCANSA">DESCANSA</option>
+        </select>
+
+        <div class="time-inputs" id="rangoHoras">
+            <input type="time" id="entrada">
+            <span>a</span>
+            <input type="time" id="salida">
+        </div>
+        
+        <button onclick="agregarOActualizar()" id="btnAccion">Asignar Turno</button>
+    </div>
+</header>
+
+        <div class="table-container">
+            <table id="tablaMaestra">
+                <thead>
+                    <tr id="filaDias">
+                        <th class="fix-col">NOMBRES Y APELLIDOS</th>
+                        </tr>
+                </thead>
+                <tbody id="cuerpoTabla">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
